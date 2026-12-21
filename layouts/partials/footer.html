@@ -1,5 +1,5 @@
 <div class="container-fluid">
-  <footer class="py-3 my-4" role="contentinfo">
+  <footer class="py-3 my-4">
     <nav aria-label="Footer navigation">
       <ul class="nav justify-content-center border-bottom pb-3 mb-3">
         <li class="nav-item">
@@ -13,6 +13,17 @@
         </li>
         <li class="nav-item">
           <a href="/posts/" class="nav-link px-2 text-body-secondary">Posts</a>
+        </li>
+        <li class="nav-item">
+          {{ with .Site.Home.OutputFormats.Get "RSS" }}
+            <a href="{{ .Permalink }}" class="nav-link px-2 text-body-secondary" title="RSS Feed">
+              RSS
+            </a>
+          {{ else }}
+            <a href="/index.xml" class="nav-link px-2 text-body-secondary" title="RSS Feed">
+              RSS
+            </a>
+          {{ end }}
         </li>
       </ul>
     </nav>

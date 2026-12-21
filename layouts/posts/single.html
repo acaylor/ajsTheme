@@ -1,7 +1,7 @@
 {{ define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end }} {{ define "main"
 }}
 
-<main class="container">
+<div class="container">
   <br /><br />
 
   <div class="container">
@@ -13,13 +13,17 @@
           class="bd-aside text-body-secondary align-self-start mb-3 mb-xl-5 px-2"
         >
           <h2 class="h6 pt-4 pb-3 mb-4 border-bottom">On this page</h2>
-          <nav class="small" id="toc">{{ .TableOfContents }}</nav>
+          <div class="small" id="toc">
+            {{/* Hugo's internal TOC renders its own <nav>; Hugo strips literal HTML comments from templates, so inject the disable directive via safeHTML */}}
+            {{ "<!-- html-validate-disable-next unique-landmark -->" | safeHTML }}
+            {{ .TableOfContents }}
+          </div>
         </aside>
       </div>
       <div class="container">{{ .Content }}</div>
     </article>
   </div>
   {{ template "_internal/disqus.html" . }}
-</main>
+</div>
 
 {{ end }}

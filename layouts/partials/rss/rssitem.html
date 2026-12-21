@@ -23,8 +23,18 @@
             </div>
         {{ end }}
         {{ $rssdesc := .Page.Description }}
-        
-        {{ $rssdesc | replaceRE `<figure[^>]*>.*</figure>` "" | replaceRE `<img[^>]*( /)?>` "" | safeHTML }}
+
+        {{ if not $rssdesc }}
+            {{/* Extract first few paragraphs from content if no description */}}
+            {{ $content := .Page.Content | replaceRE `<figure[^>]*>.*?</figure>` "" | replaceRE `<img[^>]*( /)?>` "" | plainify | truncate 300 }}
+            {{ $rssdesc = $content }}
+        {{ else if lt (len $rssdesc) 50 }}
+            {{/* If description is too short, supplement with content */}}
+            {{ $content := .Page.Content | replaceRE `<figure[^>]*>.*?</figure>` "" | replaceRE `<img[^>]*( /)?>` "" | plainify | truncate 250 }}
+            {{ $rssdesc = printf "%s %s" $rssdesc $content }}
+        {{ end }}
+
+        {{ $rssdesc | safeHTML }}
         {{ "]]>" | safeHTML }}
     </description>
 </item>

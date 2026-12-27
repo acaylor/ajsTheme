@@ -1,0 +1,14 @@
+{
+  "name": "ajs-theme",
+  "private": true,
+  "devDependencies": {
+    "html-validate": "^10.6.0"
+  },
+  "scripts": {
+    "build:test": "hugo --source exampleSite --destination public --templateMetrics --templateMetricsHints",
+    "lint:html": "find exampleSite/public -name '*.html' ! -path '*/page/1/*' -print0 | xargs -0 pnpm exec html-validate --config .htmlvalidate.json",
+    "test:links": "htmltest -c .htmltest.yml",
+    "test": "pnpm run build:test && pnpm run lint:html && pnpm run test:links"
+  },
+  "packageManager": "pnpm@12.4.2"
+}

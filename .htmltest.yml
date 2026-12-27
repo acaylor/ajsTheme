@@ -1,0 +1,8 @@
+DirectoryPath: "exampleSite/public"
+CheckExternal: false
+CheckInternal: true
+CheckAnchors: false
+IgnoreURLs:
+  - "/favicon.png"
+  - "/apple-touch-icon.png"
+  - "^https://cdn.jsdelivr.net/"

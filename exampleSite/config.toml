@@ -1,0 +1,40 @@
+baseURL = "https://example.com/"
+languageCode = "en-us"
+title = "AJS Theme Test Site"
+theme = "ajsTheme"
+enableRobotsTXT = true
+timeZone = "UTC"
+
+[pagination]
+  pagerSize = 2
+
+[params]
+  description = "Sample site used for ajsTheme checks."
+  twitter_site = "@example"
+  dateFormat = "Jan 2, 2006"
+
+  [params.author]
+    name = "AJS Theme"
+
+  [params.list]
+    paginate = 2
+    dateFormat = "01-02-2006"
+
+  [params.page]
+    featuredimage = ""
+
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 2
+
+  [[menu.main]]
+    name = "Posts"
+    url = "/posts/"
+    weight = 3
